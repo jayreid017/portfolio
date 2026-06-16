@@ -1,4 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --font-syne: 'Syne', sans-serif;
+  --font-dmsans: 'DM Sans', sans-serif;
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-lato: 'Lato', sans-serif;
+
+  --color-parchment: rgba(245, 240, 228, 0.72);
+  --color-gold: #9b8557;
+  --color-forest: #1a3a2a;
+  --color-muted: #3d3d3d;
+
+  --animate-swing: swing 5s ease-in-out infinite;
+
+  @keyframes swing {
+
+    0%,
+    100% {
+      transform: scale(var(--card-scale, 1)) rotate(-6deg);
+    }
+
+    50% {
+      transform: scale(var(--card-scale, 1)) rotate(6deg);
+    }
+  }
+}
 
 @font-face {
   font-family: 'Gibs';

@@ -1,32 +1,34 @@
 import { Box3, Object3D, Vector3 } from 'three'
 
 export function alignModelToShadowPlane(
- model: Object3D,
- {
- lift = 0.001,
- centerX = true,
- centerY = true,
- }: {
- lift?: number
- centerX?: boolean
- centerY?: boolean
- } = {},
+    model: Object3D,
+    {
+        lift = 0.001,
+        centerX = true,
+        centerY = true,
+    }: {
+        lift?: number
+        centerX?: boolean
+        centerY?: boolean
+    } = {},
 ) {
- model.updateMatrixWorld(true)
+    model.updateWorldMatrix(true, true)
 
- let bounds = new Box3().setFromObject(model)
- const center = new Vector3()
- bounds.getCenter(center)
+    const bounds = new Box3().setFromObject(model)
+    const center = new Vector3()
 
- if (centerX) model.position.x -= center.x
- if (centerY) model.position.y -= center.y
+    bounds.getCenter(center)
 
- model.updateMatrixWorld(true)
- bounds = new Box3().setFromObject(model)
+    if (centerX) model.position.x -= center.x
+    if (centerY) model.position.y -= center.y
 
- // Push model so its nearest face sits on the local z=0 plane
- model.position.z -= bounds.min.z
- model.position.z += lift
+    model.updateWorldMatrix(true, true)
 
- model.updateMatrixWorld(true)
+    const newBounds = new Box3().setFromObject(model)
+
+    // Place lowest point on z=0
+    model.position.z -= newBounds.min.z
+    model.position.z += lift
+
+    model.updateWorldMatrix(true, true)
 }
