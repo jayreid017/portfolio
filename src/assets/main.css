@@ -26,6 +26,10 @@
     }
   }
 }
+.primary {
+  color: #ead8ae;
+}
+
 
 @font-face {
   font-family: 'Gibs';

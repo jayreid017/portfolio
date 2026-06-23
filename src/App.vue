@@ -7,6 +7,7 @@ import HeroSection from './components/home/HeroSection.vue'
 import FloatingCards from './components/home/FloatingCards.vue'
 import AboutSection from './components/home/AboutSection.vue'
 import ProjectsSection from './components/home/ProjectsSection.vue'
+import GridBackground from './components/reusable/GridBackground.vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -84,8 +85,8 @@ onMounted(async () => {
     })
 
     // Fade About
-    tl.to(
-      about,
+   tl.to(
+    about,
       {
         opacity: 0,
         visibility: 'hidden',
@@ -159,9 +160,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="min-h-screen relative bg-[#F9EED8]">
-    <div
-      class="absolute inset-0 bg-[linear-gradient(to_right,#ead8ae_1px,transparent_1px),linear-gradient(to_bottom,#ead8ae_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-35 pointer-events-none"
-    />
+    <GridBackground />
 
     <main class="relative z-10">
       <HeroSection />
